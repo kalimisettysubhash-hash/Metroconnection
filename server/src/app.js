@@ -27,6 +27,10 @@ app.use((req, res, next) => {
 app.use(cookieParser());
 
 // ----- Health and About -----
+app.get('/', (req, res) => {
+  res.redirect('/login');
+});
+
 app.get('/health', (req, res) => {
   res.status(200).json({ success: true, message: 'MetroConnect is running' });
 });
