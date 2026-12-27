@@ -1,0 +1,6 @@
+﻿const { page } = require('./theme');
+module.exports = (stations) => {
+  const options = stations.map(s => `<option value="${s.station_id}">${require('../utils/escape')(s.station_name)}</option>`).join('');
+  const content = `<div class="grid cols"><section class="card"><span class="eyebrow">JOURNEY BUILDER</span><h1>Book your<br>next ride.</h1><p>Choose your stations and departure. Your fare is calculated from the network zones.</p><div class="notice">Your digital ticket is valid for ${require('../utils/datetime').TICKET_HOURS} hours from departure.</div></section><form method="POST" action="/book" class="card formgrid"><h2>Trip details</h2><label class="field">From station<select name="from" required>${options}</select></label><label class="field">To station<select name="to" required>${options}</select></label><label class="field">Journey date<input name="date" type="date" required></label><label class="field">Departure time<input name="time" type="time" required></label><label class="field">Passengers<input name="passengers" type="number" min="1" max="6" value="1" required></label><button type="submit">Continue to ticket</button><a class="small" href="/dashboard">Back to dashboard</a></form></div>`;
+  return page(content);
+};

@@ -1,0 +1,16 @@
+module.exports = (stations) => {
+  const options = stations.map(s => `<option value="${s.station_id}">${s.station_name}</option>`).join('');
+
+  return `
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <body class="bg-gray-100 text-gray-800 p-6">
+    <form method="POST" action="/book" class="max-w-sm mx-auto bg-white p-6 rounded-xl shadow space-y-3">
+      <h1 class="text-2xl font-bold">Book Ticket</h1>
+      <label class="block">From <select name="from" class="w-full border rounded p-2">${options}</select></label>
+      <label class="block">To <select name="to" class="w-full border rounded p-2">${options}</select></label>
+      <input name="date" type="date" required class="w-full border rounded p-2">
+      <input name="passengers" type="number" min="1" max="6" value="1" required class="w-full border rounded p-2">
+      <button class="w-full bg-blue-600 text-white rounded p-2">Book</button>
+    </form>
+  </body>`;
+};
